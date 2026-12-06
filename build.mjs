@@ -9,8 +9,8 @@ const [src, out] = process.argv.slice(2);
 const SKIP = new Set([".git", ".github", "node_modules", "dist", "README.md", "LICENSE",
   "HOW-TO-PUBLISH.md", "HOW-TO-EDIT.txt", ".nojekyll", "package.json", "package-lock.json", "build.mjs"]);
 
-async function minJs(code) { return (await transform(code, { loader: "js", minify: true })).code; }
-async function minCss(code) { return (await transform(code, { loader: "css", minify: true })).code; }
+async function minJs(code) { return (await transform(code, { loader: "js", minify: true, charset: "utf8" })).code; }
+async function minCss(code) { return (await transform(code, { loader: "css", minify: true, charset: "utf8" })).code; }
 
 let before = 0, after = 0;
 async function walk(dir, rel = "") {
