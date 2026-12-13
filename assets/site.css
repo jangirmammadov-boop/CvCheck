@@ -224,3 +224,14 @@ footer.site{border-top:0}
 .panel{margin-bottom:16px}
 .panel .actions button.link{padding:12px 10px}
 .warnbox{background:var(--soft)}
+
+/* 3D (Blender renders): the robot reading a CV in the hero, and a 3D object for each step */
+.hero3d{width:min(100%,620px);margin:-6px auto -18px;perspective:900px}
+.hero3d img{width:100%;height:auto;display:block;animation:cv3dfloat 6s ease-in-out infinite;transform-origin:50% 60%;transition:transform .3s ease-out}
+@keyframes cv3dfloat{50%{translate:0 -10px}}
+.tiles{perspective:1200px}
+.tiles .tile{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.tiles .tile:hover{transform:translateY(-6px) rotateX(6deg);box-shadow:0 26px 40px -20px rgba(29,26,58,.45)}
+ol.steps li{position:relative}
+ol.steps .st3d{position:absolute;left:64px;top:-18px;width:96px;height:96px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+@media (prefers-reduced-motion:reduce){.hero3d img{animation:none}}
